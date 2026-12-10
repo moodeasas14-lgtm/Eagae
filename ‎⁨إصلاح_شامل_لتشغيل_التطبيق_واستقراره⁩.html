@@ -1,0 +1,630 @@
+<!-- ... existing code ... -->
+    <!-- الشريط العلوي (بدون زر إضافة في الصفحة الرئيسية) -->
+    <header class="px-4 pt-5 pb-3 flex items-center justify-between">
+<!-- ... existing code ... -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="mainContent" class="px-4 flex-1 space-y-4"></main>
+  </div>
+
+  <!-- بنر التنبيهات العائم -->
+  <div
+    id="toastBanner"
+    class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[1000] px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg max-w-xs w-max text-center"
+    style="background-color: var(--accent-primary);"
+  ></div>
+
+  <!-- شريط التنقل السفلي الثابت -->
+  <nav class="bottom-nav-bar no-print">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-1 px-2 py-1.5">
+      <button type="button" id="nav-home" onclick="switchTab('home')" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" id="nav-lists" onclick="switchTab('lists')" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6" />
+          <line x1="8" y1="12" x2="21" y2="12" />
+          <line x1="8" y1="18" x2="21" y2="18" />
+          <line x1="3" y1="6" x2="3.01" y2="6" />
+          <line x1="3" y1="12" x2="3.01" y2="12" />
+          <line x1="3" y1="18" x2="3.01" y2="18" />
+        </svg>
+        <span>قوائمي</span>
+      </button>
+
+      <button type="button" id="nav-reports" onclick="switchTab('reports')" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        <span>تقاريري</span>
+      </button>
+
+      <button type="button" id="nav-assistant" onclick="switchTab('assistant')" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 8V4H8" />
+          <rect width="16" height="12" x="4" y="8" rx="2" />
+          <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
+        </svg>
+        <span>المساعد</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- نافذة إضافة وتعديل مهمة فرعية -->
+  <div id="quickAddModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md card-surface p-5 space-y-3 animate-fade-up max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-float);">
+      <div class="flex items-center justify-between">
+        <h2 id="quickModalTitle" class="text-[15px] font-bold" style="color: var(--text-primary);">إضافة مهمة فرعية إلى «قوائمي»</h2>
+        <button type="button" onclick="closeQuickAddModal()" class="w-8 h-8 rounded-full btn-ghost text-xs font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-semibold" style="color: var(--text-secondary);">الجانب</label>
+        <select id="quickDomainSelect" onchange="onQuickDomainChange()" class="w-full px-3 py-2 input-field text-xs font-semibold"></select>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-semibold" style="color: var(--text-secondary);">عنوان المهمة الفرعية</label>
+        <input id="quickTitleInput" type="text" placeholder="مثال: ورد القرآن الكريم" class="w-full px-3 py-2 input-field text-xs" />
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5">
+        <div class="space-y-1">
+          <label class="text-[10px] font-bold" style="color: var(--success);">معيار المرتفع</label>
+          <input id="quickLvlHigh" type="text" placeholder="مثال: جزء كامل" class="w-full px-2 py-1.5 input-field text-[11px]" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[10px] font-bold" style="color: var(--accent-primary);">معيار المتوسط</label>
+          <input id="quickLvlMid" type="text" placeholder="مثال: نصف جزء" class="w-full px-2 py-1.5 input-field text-[11px]" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[10px] font-bold" style="color: var(--warning);">معيار المنخفض</label>
+          <input id="quickLvlLow" type="text" placeholder="مثال: صفحتان" class="w-full px-2 py-1.5 input-field text-[11px]" />
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs font-semibold" style="color: var(--text-secondary);">أسباب عدم الإنجاز الخاصة بالمهمة (مفصولة بفاصلة)</label>
+        <input id="quickSkipReasons" type="text" placeholder="النوم، التكاسل، المزاج السيئ، ظرف طارئ، الانشغال، سبب آخر" class="w-full px-3 py-2 input-field text-xs" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="openClockPicker()" class="soft-box p-2.5 text-right space-y-0.5">
+          <span class="text-[10px] block" style="color: var(--text-secondary);">الوقت</span>
+          <strong id="quickTimeLabel" class="text-xs font-bold" style="color: var(--accent-primary);">١٢:١٥ م</strong>
+        </button>
+        <button type="button" onclick="cycleQuickDuration()" class="soft-box p-2.5 text-right space-y-0.5">
+          <span class="text-[10px] block" style="color: var(--text-secondary);">المدة</span>
+          <strong id="quickDurationLabel" class="text-xs font-bold" style="color: var(--text-primary);">٢٠ دقيقة</strong>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <select id="quickRepeatType" onchange="toggleQuickRepeatDays()" class="flex-1 px-3 py-2 input-field text-xs font-semibold">
+          <option value="daily">يومياً</option>
+          <option value="weekly">أسبوعياً (أيام محددة)</option>
+          <option value="once">مرة واحدة</option>
+        </select>
+        <button type="button" id="quickHasTimeBtn" onclick="toggleQuickHasTime()" class="px-3 py-2 btn-ghost text-xs font-semibold">بوقت محدد</button>
+      </div>
+
+      <div id="quickRepeatDaysBox" class="hidden space-y-1.5">
+        <label class="text-[10px] font-semibold block" style="color: var(--text-secondary);">أيام التكرار الأسبوعي</label>
+        <div id="quickDaysButtons" class="grid grid-cols-7 gap-1"></div>
+      </div>
+
+      <button type="button" id="quickSaveBtn" onclick="saveQuickSubtask()" class="w-full py-3 btn-primary text-sm font-bold">
+        حفظ ومزامنة مع الجدول
+      </button>
+    </div>
+  </div>
+
+  <!-- منتقي الوقت الدائري -->
+  <div id="clockPickerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-xs card-surface p-4 space-y-3 text-center animate-fade-up" style="box-shadow: var(--shadow-float);">
+      <div class="flex items-center justify-between">
+        <span id="clockModeBadge" class="text-xs font-bold" style="color: var(--accent-primary);">الساعة (١–١٢)</span>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="toggleClockKeypad()" class="px-2 py-1 rounded-lg text-[10px] font-bold btn-ghost">لوحة</button>
+          <button type="button" onclick="closeClockPicker()" class="w-7 h-7 rounded-full btn-ghost text-xs font-bold">✕</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-2" dir="ltr">
+        <button type="button" id="clockHourBox" onclick="setClockSelectionMode('hour')" class="w-12 h-11 rounded-xl border text-base font-bold">12</button>
+        <span class="font-bold text-base">:</span>
+        <button type="button" id="clockMinuteBox" onclick="setClockSelectionMode('minute')" class="w-12 h-11 rounded-xl border text-base font-bold">15</button>
+        <div class="flex flex-col gap-1 ml-1">
+          <button type="button" id="clockAmBtn" onclick="setClockPeriod('AM')" class="px-2 py-1 rounded-lg border text-[10px] font-bold">AM</button>
+          <button type="button" id="clockPmBtn" onclick="setClockPeriod('PM')" class="px-2 py-1 rounded-lg border text-[10px] font-bold">PM</button>
+        </div>
+      </div>
+
+      <div id="clockKeypadBox" class="hidden grid-cols-3 gap-1.5 items-center text-xs">
+        <input id="keypadHourInput" type="number" min="1" max="12" oninput="applyKeypadInputs()" class="px-2 py-1.5 input-field text-center font-bold" />
+        <input id="keypadMinuteInput" type="number" min="0" max="59" oninput="applyKeypadInputs()" class="px-2 py-1.5 input-field text-center font-bold" />
+        <span class="text-[10px]" style="color: var(--text-secondary);">س : د</span>
+      </div>
+
+      <div class="dial-surface w-56 h-56 rounded-full mx-auto flex items-center justify-center">
+        <svg id="clockDialSvg" width="224" height="224" viewBox="0 0 224 224"></svg>
+      </div>
+
+      <button type="button" onclick="confirmClockPicker()" class="w-full py-2.5 btn-primary text-xs font-bold">تأكيد الوقت</button>
+    </div>
+  </div>
+
+  <!-- نافذة المؤقت (بومودورو احترافي متكامل) -->
+  <div id="timerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md card-surface p-5 space-y-3.5 animate-fade-up max-h-[92vh] overflow-y-auto" style="box-shadow: var(--shadow-float);">
+      <!-- رأس نافذة البومودورو -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span
+            id="pomoPhaseBadge"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
+            style="background-color: var(--accent-soft); color: var(--accent-primary);"
+          >
+            تركيز
+          </span>
+          <span id="pomoSessionText" class="text-[11px] font-semibold truncate" style="color: var(--text-secondary);">
+            جلسة ١ من ٤
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="pomoSettingsToggleBtn"
+            onclick="togglePomodoroSettingsPanel()"
+            title="إعدادات البومودورو"
+            class="w-8 h-8 rounded-full btn-ghost flex items-center justify-center"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="closeTimerModal()"
+            class="w-8 h-8 rounded-full btn-ghost text-xs font-bold flex items-center justify-center"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- عنوان المهمة -->
+      <div class="text-center space-y-1">
+        <p id="timerTaskTitle" class="text-sm font-bold truncate" style="color: var(--text-primary);">مهمة قيد التنفيذ</p>
+        <div id="pomoSessionDots" class="flex items-center justify-center gap-1.5"></div>
+      </div>
+
+      <!-- شريط التبديل السلس بين الأوضاع الثلاثة -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl" style="background-color: var(--bg-subtle);">
+        <button
+          type="button"
+          id="pomoModeBtn-focus"
+          onclick="switchPomodoroPhase('focus')"
+          class="py-1.5 rounded-xl text-[11px] font-bold transition"
+        >
+          تركيز
+        </button>
+        <button
+          type="button"
+          id="pomoModeBtn-short"
+          onclick="switchPomodoroPhase('short')"
+          class="py-1.5 rounded-xl text-[11px] font-bold transition"
+        >
+          استراحة قصيرة
+        </button>
+        <button
+          type="button"
+          id="pomoModeBtn-long"
+          onclick="switchPomodoroPhase('long')"
+          class="py-1.5 rounded-xl text-[11px] font-bold transition"
+        >
+          استراحة طويلة
+        </button>
+      </div>
+
+      <!-- حلقة التقدم الدائرية والعداد الرقمي -->
+      <div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+        <svg class="w-48 h-48 -rotate-90" viewBox="0 0 200 200">
+          <circle
+            cx="100"
+            cy="100"
+            r="84"
+            fill="none"
+            stroke="var(--bg-subtle)"
+            stroke-width="11"
+          />
+          <circle
+            id="pomoProgressRing"
+            cx="100"
+            cy="100"
+            r="84"
+            fill="none"
+            stroke="var(--accent-primary)"
+            stroke-width="11"
+            stroke-linecap="round"
+            stroke-dasharray="527.787"
+            stroke-dashoffset="0"
+            style="transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;"
+          />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span
+            id="timerClockDisplay"
+            class="text-4xl font-bold tracking-wider"
+            style="color: var(--text-primary);"
+            dir="ltr"
+          >
+            25:00
+          </span>
+          <span id="pomoSubStatus" class="text-[11px] font-semibold mt-1" style="color: var(--text-secondary);">
+            جاهز للبدء
+          </span>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم: بدء/إيقاف مؤقت، تخطي المرحلة، إعادة الضبط -->
+      <div class="flex items-center justify-center gap-2">
+        <button
+          type="button"
+          onclick="resetTimer()"
+          title="إعادة الضبط"
+          class="px-3.5 py-2.5 btn-ghost text-xs font-semibold"
+        >
+          إعادة
+        </button>
+        <button
+          type="button"
+          id="timerToggleBtn"
+          onclick="toggleTimerRunning()"
+          class="flex-1 py-2.5 btn-primary text-xs font-bold"
+        >
+          بدء التركيز
+        </button>
+        <button
+          type="button"
+          onclick="skipPomodoroPhase()"
+          title="تخطي المرحلة الحالية"
+          class="px-3.5 py-2.5 btn-ghost text-xs font-semibold"
+        >
+          تخطي
+        </button>
+      </div>
+
+      <!-- لوحة إعدادات بومودورو المدمجة القابلة للطي -->
+      <div id="pomoSettingsAccordion" class="accordion-item">
+        <div class="accordion-content">
+          <div class="accordion-inner">
+            <div class="soft-box p-3.5 space-y-3 mt-1 text-right">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold" style="color: var(--text-primary);">إعدادات مؤقت بومودورو</h4>
+                <button
+                  type="button"
+                  onclick="resetPomodoroSettingsDefaults()"
+                  class="text-[10px] font-semibold"
+                  style="color: var(--accent-primary);"
+                >
+                  استعادة الافتراضي
+                </button>
+              </div>
+
+              <!-- المدد الزمنية وفاصل الاستراحة الطويلة -->
+              <div class="grid grid-cols-2 gap-2">
+                <div class="space-y-1">
+                  <label class="text-[10px] font-semibold block" style="color: var(--text-secondary);">مدة التركيز (دقيقة)</label>
+                  <input
+                    id="pomoCfgFocusMin"
+                    type="number"
+                    min="1"
+                    max="120"
+                    onchange="updatePomodoroSettingFromInput('focusMinutes', this.value)"
+                    class="w-full px-2.5 py-1.5 input-field text-xs font-bold text-center"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-semibold block" style="color: var(--text-secondary);">الاستراحة القصيرة (د)</label>
+                  <input
+                    id="pomoCfgShortMin"
+                    type="number"
+                    min="1"
+                    max="60"
+                    onchange="updatePomodoroSettingFromInput('shortBreakMinutes', this.value)"
+                    class="w-full px-2.5 py-1.5 input-field text-xs font-bold text-center"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-semibold block" style="color: var(--text-secondary);">الاستراحة الطويلة (د)</label>
+                  <input
+                    id="pomoCfgLongMin"
+                    type="number"
+                    min="1"
+                    max="90"
+                    onchange="updatePomodoroSettingFromInput('longBreakMinutes', this.value)"
+                    class="w-full px-2.5 py-1.5 input-field text-xs font-bold text-center"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-semibold block" style="color: var(--text-secondary);">فاصل الطويلة (جلسات)</label>
+                  <input
+                    id="pomoCfgInterval"
+                    type="number"
+                    min="2"
+                    max="10"
+                    onchange="updatePomodoroSettingFromInput('longBreakInterval', this.value)"
+                    class="w-full px-2.5 py-1.5 input-field text-xs font-bold text-center"
+                  />
+                </div>
+              </div>
+
+              <!-- مفاتيح التبديل (Toggles) -->
+              <div class="space-y-2 pt-1" style="border-top: 1px solid var(--border-hairline);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">استخدام مدة المهمة المحددة</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-useTaskDuration"
+                    onclick="togglePomodoroBoolSetting('useTaskDuration')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">البدء التلقائي للاستراحات</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-autoStartBreaks"
+                    onclick="togglePomodoroBoolSetting('autoStartBreaks')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">البدء التلقائي لجلسات التركيز</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-autoStartFocus"
+                    onclick="togglePomodoroBoolSetting('autoStartFocus')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">تذكير قبل النهاية بـ ٥ دقائق</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-fiveMinReminder"
+                    onclick="togglePomodoroBoolSetting('fiveMinReminder')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">اهتزاز النهاية لمدة ٣ ثوانٍ</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-vibrateEnd"
+                    onclick="togglePomodoroBoolSetting('vibrateEnd')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold" style="color: var(--text-primary);">صوت ضوضاء بيضاء أثناء التركيز</span>
+                  <button
+                    type="button"
+                    id="pomoToggle-whiteNoise"
+                    onclick="togglePomodoroBoolSetting('whiteNoise')"
+                    class="pomo-switch"
+                  >
+                    <span class="pomo-switch-knob"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- مستوى الصوت ونغمة النهاية -->
+              <div class="space-y-2 pt-1.5" style="border-top: 1px solid var(--border-hairline);">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-[11px] font-semibold" style="color: var(--text-primary);">مستوى الصوت</label>
+                  <span id="pomoVolumeLabel" class="text-[10px] font-bold" style="color: var(--accent-primary);">٧٠%</span>
+                </div>
+                <input
+                  id="pomoVolumeSlider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="70"
+                  oninput="updatePomodoroVolume(this.value)"
+                  class="w-full pomo-range"
+                />
+
+                <div class="flex items-center gap-1.5 pt-1">
+                  <select
+                    id="pomoRingtoneSelect"
+                    onchange="updatePomodoroRingtone(this.value)"
+                    class="flex-1 px-2.5 py-1.5 input-field text-[11px] font-semibold"
+                  >
+                    <option value="bell">جرس هادئ</option>
+                    <option value="double">نغمة مزدوجة</option>
+                    <option value="soft">تنبيه ناعم</option>
+                  </select>
+                  <button
+                    type="button"
+                    onclick="previewPomodoroRingtone()"
+                    class="px-3 py-1.5 btn-ghost text-[11px] font-bold shrink-0"
+                    style="color: var(--accent-primary);"
+                  >
+                    معاينة الصوت
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات الفترات السبع والموقع الجغرافي -->
+  <div id="periodScheduleModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-3">
+<!-- ... existing code ... -->
+    function isSubtaskScheduledOnDay(subtask, dayKey) {
+      if (subtask.repeatType === 'daily') return true;
+      if (subtask.repeatType === 'weekly') {
+        return Array.isArray(subtask.days) && subtask.days.includes(dayKey);
+      }
+      return dayKey === (subtask.scheduledDay || state.selectedWeekDay || 'thu');
+    }
+
+    function getTaskDayRecord(subtask, dayKey) {
+      return subtask?.recordsByDay?.[dayKey] || null;
+    }
+
+    function isSubtaskDoneOnDay(subtask, dayKey) {
+      const rec = getTaskDayRecord(subtask, dayKey);
+      if (rec && rec.status) return rec.status === 'done';
+      return Boolean(subtask?.completedByDay?.[dayKey]);
+    }
+
+    function getTaskLevelStandard(subtask, levelKey) {
+      const defaults = {
+        high: 'إنجاز مرتفع كامل',
+        mid: 'إنجاز متوسط جيد',
+        low: 'إنجاز منخفض أساسي'
+      };
+      return subtask?.levels?.[levelKey] || defaults[levelKey] || defaults.mid;
+    }
+
+    function getTaskSkipReasons(subtask) {
+      if (Array.isArray(subtask?.skipReasons) && subtask.skipReasons.length) {
+        return subtask.skipReasons;
+      }
+      const dom = DOMAINS.find(d => d.id === subtask?.domainId);
+      return dom?.defaultReasons || DEFAULT_SKIP_REASONS;
+    }
+
+    function toggleTaskActionPanel(taskId, panelType) {
+      if (!state.expandedTaskPanels) state.expandedTaskPanels = {};
+      state.expandedTaskPanels[taskId] = state.expandedTaskPanels[taskId] === panelType ? null : panelType;
+      saveState();
+      render();
+    }
+
+    function recordTaskDoneWithLevel(taskId, dayKey, levelKey) {
+      const st = state.subtasks.find(item => item.id === taskId);
+      if (!st) return;
+      const stdText = getTaskLevelStandard(st, levelKey);
+      if (!st.recordsByDay) st.recordsByDay = {};
+      if (!st.completedByDay) st.completedByDay = {};
+      st.recordsByDay[dayKey] = {
+        status: 'done',
+        level: levelKey,
+        standardText: stdText,
+        reason: '',
+        recordedAt: new Date().toISOString()
+      };
+      st.completedByDay[dayKey] = true;
+      if (!state.expandedTaskPanels) state.expandedTaskPanels = {};
+      state.expandedTaskPanels[taskId] = null;
+      state.executionLog.unshift({
+        id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        taskId: st.id,
+        domainId: st.domainId,
+        dayKey,
+        status: 'done',
+        level: levelKey,
+        standardText: stdText,
+        recordedAt: new Date().toISOString()
+      });
+      saveState();
+      render();
+      showToast(`تم تسجيل الإنجاز (${levelKey === 'high' ? 'مرتفع' : levelKey === 'low' ? 'منخفض' : 'متوسط'})`);
+    }
+
+    function recordTaskNotDoneWithReason(taskId, dayKey, reasonText) {
+      const st = state.subtasks.find(item => item.id === taskId);
+      if (!st) return;
+      const cleanReason = (reasonText || '').trim() || 'سبب آخر';
+      if (!st.recordsByDay) st.recordsByDay = {};
+      if (!st.completedByDay) st.completedByDay = {};
+      st.recordsByDay[dayKey] = {
+        status: 'not_done',
+        level: null,
+        standardText: '',
+        reason: cleanReason,
+        recordedAt: new Date().toISOString()
+      };
+      st.completedByDay[dayKey] = false;
+      if (!state.expandedTaskPanels) state.expandedTaskPanels = {};
+      state.expandedTaskPanels[taskId] = null;
+      state.executionLog.unshift({
+        id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        taskId: st.id,
+        domainId: st.domainId,
+        dayKey,
+        status: 'not_done',
+        reason: cleanReason,
+        recordedAt: new Date().toISOString()
+      });
+      saveState();
+      render();
+      showToast(`تم تسجيل عدم الإنجاز: ${cleanReason}`);
+    }
+
+    function toggleSubtaskDone(taskId, dayKey) {
+      const st = state.subtasks.find(item => item.id === taskId);
+      if (!st) return;
+      const currentlyDone = isSubtaskDoneOnDay(st, dayKey);
+      if (currentlyDone) {
+        recordTaskNotDoneWithReason(taskId, dayKey, 'الانشغال');
+      } else {
+        recordTaskDoneWithLevel(taskId, dayKey, 'mid');
+      }
+    }
+
+    function getTasksForPeriodAndDay(periodId, dayKey, periods) {
+<!-- ... existing code ... -->
+      confirmClockPicker();
+      closeQuickAddModal();
+      render();
+    }
+
+    /* =====================================================================
+       نافذة إعدادات الفترات السبع والموقع
+       ===================================================================== */
+<!-- ... existing code ... -->
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
